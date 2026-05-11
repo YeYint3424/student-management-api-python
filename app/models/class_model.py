@@ -14,3 +14,4 @@ class Class(Base):
     creator = relationship("User", back_populates="classes")
     subject = relationship("Subject", back_populates="classes")
     class_teachers = relationship("ClassTeacher", back_populates="class_")
+    student_classes = relationship("StudentClass", back_populates="class_")

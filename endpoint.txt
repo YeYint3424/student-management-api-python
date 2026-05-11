@@ -1,0 +1,80 @@
+========================================
+         API ENDPOINTS REFERENCE
+========================================
+
+----------------------------------------
+USERS
+----------------------------------------
+GET    /api/users/              List all users
+GET    /api/users/{id}          Get user by ID
+POST   /api/users/              Create user
+PUT    /api/users/{id}          Update user
+DELETE /api/users/{id}          Delete user
+
+----------------------------------------
+MAJORS
+----------------------------------------
+GET    /api/majors/             List all majors
+GET    /api/majors/{id}         Get major by ID
+POST   /api/majors/             Create major
+PUT    /api/majors/{id}         Update major
+DELETE /api/majors/{id}         Delete major
+
+----------------------------------------
+SEMESTERS
+----------------------------------------
+GET    /api/semesters/?major_id=    List semesters (optional filter)
+GET    /api/semesters/{id}          Get semester by ID
+POST   /api/semesters/              Create semester
+PUT    /api/semesters/{id}          Update semester
+DELETE /api/semesters/{id}          Delete semester
+
+----------------------------------------
+TEACHERS
+----------------------------------------
+GET    /api/teachers/           List all teachers
+GET    /api/teachers/{id}       Get teacher by ID
+POST   /api/teachers/           Create teacher
+PUT    /api/teachers/{id}       Update teacher
+DELETE /api/teachers/{id}       Delete teacher
+
+----------------------------------------
+STUDENTS
+----------------------------------------
+GET    /api/students/           List all students
+GET    /api/students/{id}       Get student by ID
+POST   /api/students/           Create student
+PUT    /api/students/{id}       Update student
+DELETE /api/students/{id}       Delete student
+
+----------------------------------------
+CLASSES
+----------------------------------------
+GET    /api/classes/                        List all classes
+GET    /api/classes/{id}                    Get class by ID
+POST   /api/classes/                        Create class
+PUT    /api/classes/{id}                    Update class
+DELETE /api/classes/{id}                    Delete class
+GET    /api/classes/{id}/teachers           List teachers in class
+POST   /api/classes/{id}/teachers           Assign teacher to class
+DELETE /api/classes/{id}/teachers/{teacher_id}  Remove teacher from class
+
+----------------------------------------
+ENROLLMENTS
+----------------------------------------
+POST   /api/enrollments/                        Enroll student in class
+DELETE /api/enrollments/{student_id}/{class_id} Unenroll student
+GET    /api/enrollments/student/{student_id}    Classes a student is in
+GET    /api/enrollments/class/{class_id}        Students in a class
+
+----------------------------------------
+ATTENDANCE
+----------------------------------------
+POST   /api/attendance/                                         Record attendance
+PUT    /api/attendance/{id}                                     Correct attendance
+DELETE /api/attendance/{id}                                     Delete attendance record
+GET    /api/attendance/class/{class_id}?date=                   Class attendance (optional date)
+GET    /api/attendance/student/{student_id}?class_id=           Student attendance history
+GET    /api/attendance/percentage?student_id=&class_id=         Attendance percentage breakdown
+
+========================================

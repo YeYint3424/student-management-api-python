@@ -14,3 +14,4 @@ class Teacher(Base):
 
     user = relationship("User", back_populates="teachers")
     class_teachers = relationship("ClassTeacher", back_populates="teacher")
+    attendances = relationship("Attendance", back_populates="teacher")
