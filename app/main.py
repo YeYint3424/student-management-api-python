@@ -1,22 +1,21 @@
 from fastapi import FastAPI
 from app.db.database import engine, Base
 
-from app.models.user    import User
-from app.routers import user_router
-
-from app.models.major import Major
-from app.routers import major_router   
-from app.routers import semester_router
-from app.routers import minor_router
+# import all models so Base.metadata knows about them
+from app.models import user, major, semester, subject, teacher, class_model, class_teacher, student
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="University Management API")
-app.include_router(major_router.router, prefix="/api")
-app.include_router(user_router.router, prefix="/api")
-app.include_router(semester_router.router, prefix="/api")
-app.include_router(minor_router.router, prefix="/api")
 
+from app.routers import user_router, major_router, semester_router, teacher_router, class_router, student_router
+
+app.include_router(user_router.router, prefix="/api")
+app.include_router(major_router.router, prefix="/api")
+app.include_router(semester_router.router, prefix="/api")
+app.include_router(teacher_router.router, prefix="/api")
+app.include_router(student_router.router, prefix="/api")
+app.include_router(class_router.router, prefix="/api")
 
 @app.get("/")
 def root():

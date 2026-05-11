@@ -13,3 +13,4 @@ class Semester(Base):
 
     creator = relationship("User", back_populates="semesters")
     major   = relationship("Major", back_populates="semesters")
+    students = relationship("Student", back_populates="semester")
